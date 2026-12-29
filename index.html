@@ -5,441 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kacper Kowalski | Structural Engineering Portfolio</title>
 
-  <!-- All 4 Google Font pairings loaded for live testing -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Theme 1: Industrial Rust */
     :root[data-theme="rust"] {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #57534e;
-      --accent: #c2410c;
-      --accent-dark: #9a3412;
-      --border: #e7e5e4;
-      --tag-bg: #fff7ed;
-      --tag-text: #9a3412;
-      --mono: "JetBrains Mono", monospace;
-      --sans: "Inter", sans-serif;
-      --heading: "Space Grotesk", sans-serif;
+      --bg: #fafaf9; --surface: #ffffff; --text: #1c1917; --muted: #57534e;
+      --accent: #c2410c; --accent-dark: #9a3412; --border: #e7e5e4;
+      --tag-bg: #fff7ed; --tag-text: #9a3412;
+      --mono: "JetBrains Mono", monospace; --sans: "Inter", sans-serif; --heading: "Space Grotesk", sans-serif;
     }
-
-    /* Theme 2: Structural Crimson */
     :root[data-theme="crimson"] {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #b31b1b;
-      --accent-dark: #8c1515;
-      --border: #e5e7eb;
-      --tag-bg: #fef2f2;
-      --tag-text: #991b1b;
-      --mono: "IBM Plex Mono", monospace;
-      --sans: "Plus Jakarta Sans", sans-serif;
-      --heading: "Plus Jakarta Sans", sans-serif;
+      --bg: #fafafa; --surface: #ffffff; --text: #111827; --muted: #4b5563;
+      --accent: #b31b1b; --accent-dark: #8c1515; --border: #e5e7eb;
+      --tag-bg: #fef2f2; --tag-text: #991b1b;
+      --mono: "IBM Plex Mono", monospace; --sans: "Plus Jakarta Sans", sans-serif; --heading: "Plus Jakarta Sans", sans-serif;
     }
-
-    /* Theme 3: Forest & Slate */
     :root[data-theme="forest"] {
-      --bg: #f9fafb;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #166534;
-      --accent-dark: #14532d;
-      --border: #e5e7eb;
-      --tag-bg: #f0fdf4;
-      --tag-text: #166534;
-      --mono: "JetBrains Mono", monospace;
-      --sans: "DM Sans", sans-serif;
-      --heading: "DM Sans", sans-serif;
+      --bg: #f9fafb; --surface: #ffffff; --text: #111827; --muted: #4b5563;
+      --accent: #166534; --accent-dark: #14532d; --border: #e5e7eb;
+      --tag-bg: #f0fdf4; --tag-text: #166534;
+      --mono: "JetBrains Mono", monospace; --sans: "DM Sans", sans-serif; --heading: "DM Sans", sans-serif;
     }
-
-    /* Theme 4: Swiss Monochrome */
     :root[data-theme="mono"] {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --text: #09090b;
-      --muted: #52525b;
-      --accent: #18181b;
-      --accent-dark: #000000;
-      --border: #e4e4e7;
-      --tag-bg: #f4f4f5;
-      --tag-text: #18181b;
-      --mono: "Space Mono", monospace;
-      --sans: "Inter", sans-serif;
-      --heading: "Inter", sans-serif;
+      --bg: #ffffff; --surface: #ffffff; --text: #09090b; --muted: #52525b;
+      --accent: #18181b; --accent-dark: #000000; --border: #e4e4e7;
+      --tag-bg: #f4f4f5; --tag-text: #18181b;
+      --mono: "Space Mono", monospace; --sans: "Inter", sans-serif; --heading: "Inter", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; transition: background-color 0.2s ease, color 0.2s ease; }
+    h1, h2, h3, .brand { font-family: var(--heading); }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1080px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; align-items: center; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; transition: color 0.15s ease; }
+    nav a:hover { color: var(--accent); }
 
-    body {
-      font-family: var(--sans);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+    main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-title { font-size: 1.75rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .section-subtitle { color: var(--muted); margin-bottom: 2rem; max-width: 650px; }
 
-    h1, h2, h3, .brand {
-      font-family: var(--heading);
-    }
+    .hero { padding: 5rem 0 4rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; display: block; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; max-width: 780px; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 660px; margin-bottom: 2rem; }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.7rem 1.35rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Navigation */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
+    .project-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e2e8f0; border-bottom: 1px solid var(--border); display: block; }
+    .project-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .tag { font-family: var(--mono); font-size: 0.75rem; background: var(--tag-bg); color: var(--tag-text); padding: 0.2rem 0.55rem; border-radius: 4px; }
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+    .project-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.25rem; flex-grow: 1; }
+    .specs { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; margin-bottom: 1.25rem; font-family: var(--mono); font-size: 0.8rem; color: var(--text); }
+    .specs div + div { margin-top: 0.3rem; }
+    .project-link { font-weight: 600; font-size: 0.9rem; color: var(--accent); text-decoration: none; }
+    .project-link:hover { text-decoration: underline; }
 
-    .nav-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+    .skill-box h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+    .skill-box ul { list-style: none; color: var(--muted); font-size: 0.92rem; }
+    .skill-box li { padding: 0.2rem 0; }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
+    footer { max-width: 1080px; margin: 0 auto; padding: 3rem 1.5rem 5.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
+    .contact-links { display: flex; gap: 1.25rem; }
+    .contact-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .contact-links a:hover { color: var(--accent); }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    /* Layout Helpers */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      max-width: 650px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 5rem 0 4rem;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
-      max-width: 780px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 660px;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.7rem 1.35rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Project Grid */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    .project-img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background-color: #e2e8f0;
-      border-bottom: 1px solid var(--border);
-      display: block;
-    }
-
-    .project-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-    }
-
-    .project-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      line-height: 1.3;
-    }
-
-    .project-card p {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      flex-grow: 1;
-    }
-
-    .specs {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.75rem;
-      margin-bottom: 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--text);
-    }
-
-    .specs div + div {
-      margin-top: 0.3rem;
-    }
-
-    .project-link {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-    }
-
-    .skill-box h3 {
-      font-size: 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .skill-box ul {
-      list-style: none;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .skill-box li {
-      padding: 0.2rem 0;
-    }
-
-    /* Footer */
-    footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 5.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .contact-links {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    .contact-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Temporary Floating Theme Switcher (for testing) */
-    .theme-switcher {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: #18181b;
-      color: #ffffff;
-      padding: 0.5rem;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      display: flex;
-      gap: 0.4rem;
-      align-items: center;
-      z-index: 999;
-      flex-wrap: wrap;
-    }
-
-    .theme-switcher span {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: #a1a1aa;
-      padding: 0 0.4rem;
-    }
-
-    .theme-btn {
-      border: 1px solid #3f3f46;
-      background: #27272a;
-      color: #f4f4f5;
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .theme-btn:hover {
-      background: #3f3f46;
-    }
-
-    .theme-btn.active {
-      background: #ffffff;
-      color: #09090b;
-      border-color: #ffffff;
-      font-weight: 600;
-    }
+    .theme-switcher { position: fixed; bottom: 1.25rem; right: 1.25rem; background: #18181b; color: #ffffff; padding: 0.5rem; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; gap: 0.4rem; align-items: center; z-index: 999; flex-wrap: wrap; }
+    .theme-switcher span { font-family: var(--mono); font-size: 0.72rem; color: #a1a1aa; padding: 0 0.4rem; }
+    .theme-btn { border: 1px solid #3f3f46; background: #27272a; color: #f4f4f5; font-size: 0.78rem; font-weight: 500; padding: 0.35rem 0.65rem; border-radius: 6px; cursor: pointer; }
+    .theme-btn:hover { background: #3f3f46; }
+    .theme-btn.active { background: #ffffff; color: #09090b; border-color: #ffffff; font-weight: 600; }
   </style>
 </head>
-<body>
 
-  <!-- Navigation -->
+  <body>
   <header>
     <div class="nav-container">
       <a href="#" class="brand">Kacper Kowalski</a>
@@ -455,7 +113,6 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
     <section class="hero">
       <span class="eyebrow">Civil &amp; Structural Engineering</span>
       <h1>Analyzing vertical structures, load paths, and failure mechanics.</h1>
@@ -469,14 +126,13 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
     <section id="projects">
       <h2 class="section-title">Featured Projects</h2>
       <p class="section-subtitle">
         Selected structural modeling, FEA stress simulations, and civil engineering case studies.
-      </p
-<div class="project-grid">
-        <!-- Project 1 -->
+      </p>
+
+      <div class="project-grid">
         <article class="project-card">
           <img src="assets/mechazilla-model.png" alt="STAAD.Pro model of 146 m launch tower and catch arms" class="project-img" />
           <div class="project-body">
@@ -499,7 +155,6 @@
           </div>
         </article>
 
-        <!-- Project 2 -->
         <article class="project-card">
           <img src="assets/clevis-fea.png" alt="Autodesk Fusion static stress FEA of heavy steel clevis bracket" class="project-img" />
           <div class="project-body">
@@ -522,7 +177,6 @@
           </div>
         </article>
 
-        <!-- Project 3 -->
         <article class="project-card">
           <img src="assets/slope-remediation.png" alt="Horizontal subsurface drainage design for slope stability" class="project-img" />
           <div class="project-body">
@@ -546,7 +200,6 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
     <section id="skills">
       <h2 class="section-title">Technical Toolkit</h2>
       <p class="section-subtitle">Software, codes, and analytical methods used across coursework and independent projects.</p>
@@ -579,7 +232,6 @@
     </section>
   </main>
 
-  <!-- Footer / Contact -->
   <footer id="contact">
     <div>&copy; 2026 Kacper Kowalski</div>
     <div class="contact-links">
@@ -589,7 +241,6 @@
     </div>
   </footer>
 
-  <!-- Temporary Theme Switcher Bar -->
   <div class="theme-switcher" aria-label="Theme preview switcher">
     <span>TEST THEME:</span>
     <button class="theme-btn active" onclick="setTheme('rust', this)">1. Rust</button>
@@ -601,4 +252,9 @@
   <script>
     function setTheme(themeName, btn) {
       document.documentElement.setAttribute('data-theme', themeName);
-      document
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
