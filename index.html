@@ -241,18 +241,39 @@
     </div>
   </footer>
 
-  <div class="theme-switcher" aria-label="Theme preview switcher">
-    <span>TEST THEME:</span>
-    <button class="theme-btn active" onclick="setTheme('rust', this)">1. Rust</button>
-    <button class="theme-btn" onclick="setTheme('crimson', this)">2. Crimson</button>
-    <button class="theme-btn" onclick="setTheme('forest', this)">3. Forest</button>
-    <button class="theme-btn" onclick="setTheme('mono', this)">4. Mono</button>
+  <div class="theme-switcher" style="flex-direction: column; align-items: flex-start;" aria-label="Theme and font preview switcher">
+    <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+      <span>COLOR:</span>
+      <button class="theme-btn active" onclick="setTheme('rust', this)">1. Rust</button>
+      <button class="theme-btn" onclick="setTheme('crimson', this)">2. Crimson</button>
+      <button class="theme-btn" onclick="setTheme('forest', this)">3. Forest</button>
+      <button class="theme-btn" onclick="setTheme('mono', this)">4. Mono</button>
+    </div>
+    <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+      <span>BODY:</span>
+      <button class="theme-btn active" onclick="setFont('--sans', '&quot;Inter&quot;, sans-serif', this)">Inter</button>
+      <button class="theme-btn" onclick="setFont('--sans', '&quot;DM Sans&quot;, sans-serif', this)">DM Sans</button>
+      <button class="theme-btn" onclick="setFont('--sans', '&quot;Plus Jakarta Sans&quot;, sans-serif', this)">Jakarta</button>
+      <button class="theme-btn" onclick="setFont('--sans', '&quot;Space Grotesk&quot;, sans-serif', this)">Space Grotesk</button>
+    </div>
+    <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+      <span>MONO:</span>
+      <button class="theme-btn active" onclick="setFont('--mono', '&quot;JetBrains Mono&quot;, monospace', this)">JetBrains</button>
+      <button class="theme-btn" onclick="setFont('--mono', '&quot;IBM Plex Mono&quot;, monospace', this)">IBM Plex</button>
+      <button class="theme-btn" onclick="setFont('--mono', '&quot;Space Mono&quot;, monospace', this)">Space Mono</button>
+    </div>
   </div>
 
   <script>
     function setTheme(themeName, btn) {
       document.documentElement.setAttribute('data-theme', themeName);
-      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.parentElement.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setFont(cssVar, fontValue, btn) {
+      document.documentElement.style.setProperty(cssVar, fontValue);
+      btn.parentElement.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
   </script>
