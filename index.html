@@ -43,16 +43,27 @@
     .section-title { font-size: 1.75rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
     .section-subtitle { color: var(--muted); margin-bottom: 2rem; max-width: 650px; }
 
-    .hero { padding: 5rem 0 4rem; }
+    /* Hero / About Me Two-Column Layout */
+    .hero { padding: 4.5rem 0 4rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 3rem; align-items: center; }
     .eyebrow { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; display: block; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; max-width: 780px; }
-    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 660px; margin-bottom: 2rem; }
-    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 2.85rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+    .hero p { font-size: 1.05rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
     .btn { display: inline-block; padding: 0.7rem 1.35rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.15s ease; }
     .btn-primary { background: var(--accent); color: #ffffff; }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-photo-wrap { display: flex; justify-content: flex-end; }
+    .hero-photo { width: 100%; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); background: #e7e5e4; box-shadow: 0 12px 28px rgba(28, 25, 23, 0.08); display: block; }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-photo-wrap { justify-content: flex-start; }
+      .hero-photo { max-width: 260px; }
+    }
 
     .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
     .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -87,6 +98,7 @@
       <a href="#" class="brand">Kacper Kowalski</a>
       <nav>
         <ul>
+          <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -97,23 +109,38 @@
   </header>
 
   <main>
-    <section class="hero">
-      <span class="eyebrow">Civil &amp; Structural Engineering</span>
-      <h1>Analyzing vertical structures, load paths, and failure mechanics.</h1>
-      <p>
-        Third-year Civil Engineering undergraduate at Cornell University focused on
-        structural steel design, finite element analysis, and high-load vertical systems.
-      </p>
-      <div class="btn-group">
-        <a href="#projects" class="btn btn-primary">View Engineering Projects</a>
-        <a href="assets/resume.pdf" class="btn btn-outline" target="_blank">Download Resume (PDF)</a>
+    <section id="about" class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">About Me &bull; Civil &amp; Structural Engineering</span>
+          <h1>Hi, I'm Kacper Kowalski.</h1>
+          <p>
+            I'm a third-year Civil Engineering undergraduate at Cornell University focused on
+            vertical structures, structural steel design, and understanding how complex systems
+            behave under extreme loads.
+          </p>
+          <p>
+            Outside of coursework, I build structural models in STAAD.Pro, run static stress
+            simulations in Autodesk Fusion, and work on hands-on design teams to turn analytical
+            models into constructible designs.
+          </p>
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">View Engineering Projects</a>
+            <a href="assets/resume.pdf" class="btn btn-outline" target="_blank">Download Resume (PDF)</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <!-- Upload your photo to assets/profile.jpg -->
+          <img src="assets/profile.jpg" alt="Portrait of Kacper Kowalski" class="hero-photo" />
+        </div>
       </div>
     </section>
 
     <section id="projects">
       <h2 class="section-title">Featured Projects</h2>
       <p class="section-subtitle">
-        Selected structural modeling, FEA stress simulations, and civil engineering case studies.
+        Selected structural modeling, FEA stress simulations, and CAD design projects.
       </p>
 
       <div class="project-grid">
@@ -162,23 +189,24 @@
         </article>
 
         <article class="project-card">
-          <img src="assets/slope-remediation.png" alt="Horizontal subsurface drainage design for slope stability" class="project-img" />
+          <img src="assets/ewb-outhouse.png" alt="CAD model of EWB Cornell sanitation outhouse design" class="project-img" />
           <div class="project-body">
             <div class="tags">
-              <span class="tag">Geotechnical</span>
-              <span class="tag">Slope Stability</span>
-              <span class="tag">Drainage Design</span>
+              <span class="tag">3D CAD</span>
+              <span class="tag">EWB Cornell</span>
+              <span class="tag">Sanitation</span>
             </div>
-            <h3>Greene County Slope-Failure Remediation</h3>
+            <h3>EWB Cornell Outhouse CAD Design</h3>
             <p>
-              Evaluated a geotechnical slope failure and engineered a horizontal subsurface
-              drainage system to lower pore-water pressures and restore long-term factor of safety.
+              Developed a 3D CAD design for a community sanitation outhouse as part of Engineers
+              Without Borders at Cornell University, supporting sanitation and clean drinking water
+              infrastructure for Barrio San Cristobal, Bolivia.
             </p>
             <div class="specs">
-              <div><strong>Scope:</strong> Failure mechanism &amp; subsurface remediation</div>
-              <div><strong>Deliverable:</strong> Technical engineering case study</div>
+              <div><strong>Organization:</strong> Engineers Without Borders (Cornell)</div>
+              <div><strong>Deliverable:</strong> Structural &amp; layout CAD assembly</div>
             </div>
-            <a href="projects/slope-remediation.html" class="project-link">View Case Study &rarr;</a>
+            <a href="projects/ewb-outhouse.html" class="project-link">View Design Details &rarr;</a>
           </div>
         </article>
       </div>
@@ -201,7 +229,7 @@
           <ul>
             <li>AISC Steel Design &amp; LRFD Load Combinations</li>
             <li>Load-Path &amp; Failure Mode Evaluation</li>
-            <li>Geotechnical Slope Stability &amp; Drainage</li>
+            <li>Community Infrastructure &amp; CAD Design</li>
           </ul>
         </div>
         <div class="skill-box">
