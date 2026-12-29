@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kacper Kowalski | Structural Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+      --tag-text: #1e40af;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Layout Helpers */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 650px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      max-width: 780px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Project Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .project-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background-color: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .specs {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .specs div + div {
+      margin-top: 0.3rem;
+    }
+
+    .project-link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-box ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-box li {
+      padding: 0.2rem 0;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Kacper Kowalski</a>
+      <nav>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <!-- Upload your PDF resume to /assets/resume.pdf -->
+          <li><a href="assets/resume.pdf" target="_blank">Resume</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <span class="eyebrow">Civil &amp; Structural Engineering</span>
+      <h1>Analyzing vertical structures, load paths, and failure mechanics.</h1>
+      <p>
+        Third-year Civil Engineering undergraduate at Cornell University focused on
+        structural steel design, finite element analysis, and high-load vertical systems.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">View Engineering Projects</a>
+        <a href="assets/resume.pdf" class="btn btn-outline" target="_blank">Download Resume (PDF)</a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">
+        Selected structural modeling, FEA stress simulations, and civil engineering case studies.
+      </p>
+
+      <div class="project-grid">
+
+        <!-- Project 1: Mechazilla -->
+        <article class="project-card">
+          <!-- Replace src with your STAAD.Pro model screenshot -->
+          <img src="assets/mechazilla-model.png" alt="STAAD.Pro model of 146 m launch tower and catch arms" class="project-img" />
+          <div class="project-body">
+            <div class="tags">
+              <span class="tag">STAAD.Pro</span>
+              <span class="tag">AISC Steel</span>
+              <span class="tag">Space Truss</span>
+            </div>
+            <h3>Launch Tower &amp; Chopstick Catch Arms Analysis</h3>
+            <p>
+              Built a 3D space-truss stick model of a 146 m launch tower with 36 m catch arms to
+              evaluate nodal displacements, base reactions, and member forces under combined
+              dead, catch impact, and lateral wind loads.
+            </p>
+            <div class="specs">
+              <div><strong>Sections:</strong> W14X311, W14X132, HSS12X12X.500</div>
+              <div><strong>Load Combos:</strong> 1.2DL + 1.6CATCH, 1.2DL + 1.0CATCH + 1.0WIND</div>
+            </div>
+            <!-- Point this to a dedicated project detail page once created -->
+            <a href="projects/mechazilla.html" class="project-link">View Full Analysis &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Fusion Clevis Bracket -->
+        <article class="project-card">
+          <!-- Replace src with your Fusion FEA stress contour screenshot -->
+          <img src="assets/clevis-fea.png" alt="Autodesk Fusion static stress FEA of heavy steel clevis bracket" class="project-img" />
+          <div class="project-body">
+            <div class="tags">
+              <span class="tag">Autodesk Fusion</span>
+              <span class="tag">Static Stress FEA</span>
+              <span class="tag">Steel Connection</span>
+            </div>
+            <h3>Heavy Steel Clevis Connection Bracket (FEA)</h3>
+            <p>
+              Modeled and ran multi-iteration static stress simulations on a 300 mm &times; 300 mm
+              steel clevis bracket under a 50 kN vertical load, tracking von Mises stress
+              concentrations, safety factors, and deflection reductions across design iterations.
+            </p>
+            <div class="specs">
+              <div><strong>Applied Load:</strong> -50,000 N (Z-axis)</div>
+              <div><strong>Displacement Reduction:</strong> 1.25 mm &rarr; 0.688 mm</div>
+            </div>
+            <a href="projects/clevis-bracket.html" class="project-link">View Full Analysis &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Geotechnical Remediation (Easy template to swap or expand) -->
+        <article class="project-card">
+          <!-- Replace src with your slope cross-section or drainage diagram -->
+          <img src="assets/slope-remediation.png" alt="Horizontal subsurface drainage design for slope stability" class="project-img" />
+          <div class="project-body">
+            <div class="tags">
+              <span class="tag">Geotechnical</span>
+              <span class="tag">Slope Stability</span>
+              <span class="tag">Drainage Design</span>
+            </div>
+            <h3>Greene County Slope-Failure Remediation</h3>
+            <p>
+              Evaluated a geotechnical slope failure and engineered a horizontal subsurface
+              drainage system to lower pore-water pressures and restore long-term factor of safety.
+            </p>
+            <div class="specs">
+              <div><strong>Scope:</strong> Failure mechanism &amp; subsurface remediation</div>
+              <div><strong>Deliverable:</strong> Technical engineering case study</div>
+            </div>
+            <a href="projects/slope-remediation.html" class="project-link">View Case Study &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2 class="section-title">Technical Toolkit</h2>
+      <p class="section-subtitle">Software, codes, and analytical methods used across coursework and independent projects.</p>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Structural &amp; FEA Software</h3>
+          <ul>
+            <li>STAAD.Pro (3D Frame &amp; Truss Analysis)</li>
+            <li>Autodesk Fusion (3D CAD &amp; Static Stress FEA)</li>
+            <li>Building Information Modeling (BIM)</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Engineering Analysis</h3>
+          <ul>
+            <li>AISC Steel Design &amp; LRFD Load Combinations</li>
+            <li>Load-Path &amp; Failure Mode Evaluation</li>
+            <li>Geotechnical Slope Stability &amp; Drainage</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Construction &amp; Delivery</h3>
+          <ul>
+            <li>Project Management &amp; Virtual Construction</li>
+            <li>Technical Reporting &amp; Documentation</li>
+            <li>Git &amp; GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div>&copy; 2026 Kacper Kowalski</div>
+    <div class="contact-links">
+      <!-- Replace # with your actual links -->
+      <a href="mailto:your-email@cornell.edu">Email</a>
+      <a href="https://github.com/your-username" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
