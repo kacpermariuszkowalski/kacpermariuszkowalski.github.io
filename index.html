@@ -65,7 +65,7 @@
       .hero-photo { max-width: 260px; }
     }
 
-    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
     .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
     .project-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e2e8f0; border-bottom: 1px solid var(--border); display: block; }
@@ -102,7 +102,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="assets/resume.pdf" target="_blank">Resume</a></li>
+          <li><a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
         </ul>
       </nav>
     </div>
@@ -112,12 +112,12 @@
     <section id="about" class="hero">
       <div class="hero-grid">
         <div class="hero-text">
-          <span class="eyebrow"> About Me </span>
+          <span class="eyebrow">About Me</span>
           <h1>Hi, I'm Kacper Kowalski!</h1>
           <p>
             I'm a third-year Civil Engineering student at Cornell University focused on
             structural analysis. I enjoy tackling projects that evaluate complex structural
-            systems and predict how they behave under extreme loads.       
+            systems and predict how they behave under extreme loads.
           </p>
           <p>
             Outside of coursework, I build structural models in STAAD.Pro, run static stress
@@ -126,12 +126,11 @@
           </p>
           <div class="btn-group">
             <a href="#projects" class="btn btn-primary">View Engineering Projects</a>
-            <a href="assets/resume.pdf" class="btn btn-outline" target="_blank">Download Resume (PDF)</a>
+            <a href="assets/resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a>
           </div>
         </div>
 
         <div class="hero-photo-wrap">
-          <!-- Upload your photo to assets/profile.jpg -->
           <img src="assets/profile.png" alt="Portrait of Kacper Kowalski" class="hero-photo" />
         </div>
       </div>
@@ -145,16 +144,17 @@
 
       <div class="project-grid">
         <article class="project-card">
-          <img src="assets/mechazilla-model.png" alt="STAAD.Pro model of 146 m launch tower and catch arms" class="project-img" />
+          <img src="assets/mechazilla-model.png" alt="STAAD.Pro model of 146 m launch tower and mechanical arms" class="project-img" />
           <div class="project-body">
             <div class="tags">
               <span class="tag">STAAD.Pro</span>
               <span class="tag">AISC Steel</span>
               <span class="tag">Truss</span>
             </div>
-            <h3>Launch Tower &amp; Chopstick Catch Arms Analysis</h3>
+            <h3>Launch Tower &amp; Mechanical Arms Analysis</h3>
             <p>
-              Built a 3D space-truss stick model of a 146 m launch tower with 36 m catch arms to
+              Modeled a 3D space-truss stick representation of a 146 m launch tower with 36 m
+              mechanical arms&mdash;inspired by SpaceX&rsquo;s Mechazilla launch tower&mdash;to
               evaluate nodal displacements, base reactions, and member forces under combined
               dead, catch impact, and lateral wind loads.
             </p>
@@ -237,7 +237,7 @@
           <ul>
             <li>Project Management &amp; Virtual Construction</li>
             <li>Technical Reporting &amp; Documentation</li>
-            <li>Git &amp; GitHub Pages</li>
+            <li>CAD Drafting &amp; Plan Review</li>
           </ul>
         </div>
       </div>
@@ -248,7 +248,7 @@
     <div>&copy; 2026 Kacper Kowalski</div>
     <div class="contact-links">
       <a href="mailto:kacpermariuszkowalski@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/kacpermkowalski/" target="_blank">LinkedIn</a>
+      <a href="https://linkedin.com/in/kacpermkowalski/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </footer>
 </body>
