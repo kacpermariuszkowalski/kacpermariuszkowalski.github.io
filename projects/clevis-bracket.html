@@ -3,170 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heavy Steel Clevis Connection Bracket (FEA) | Kacper Kowalski</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-
+  <title>Heavy Steel Clevis Connection Bracket | Kacper Kowalski</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fafaf9;
       --surface: #ffffff;
       --text: #1c1917;
       --muted: #57534e;
-      --accent: #c2410c;
-      --accent-dark: #9a3412;
       --border: #e7e5e4;
-      --tag-bg: #fff7ed;
-      --tag-text: #9a3412;
-      --mono: "JetBrains Mono", monospace;
-      --sans: "Plus Jakarta Sans", sans-serif;
-      --heading: "Space Grotesk", sans-serif;
+      --accent: #c2410c;
+      --accent-soft: #fff7ed;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; }
-    h1, h2, h3, .brand { font-family: var(--heading); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-    .nav-container { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
-    .back-link { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-    .back-link:hover { text-decoration: underline; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .tag { font-family: var(--mono); font-size: 0.78rem; background: var(--tag-bg); color: var(--tag-text); padding: 0.25rem 0.6rem; border-radius: 4px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.15s ease;
+    }
 
-    h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1rem; }
-    .lead { font-size: 1.05rem; color: var(--muted); max-width: 720px; margin-bottom: 2rem; }
+    .back-link:hover {
+      color: var(--accent);
+    }
 
-    .hero-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #e7e5e4; display: block; margin-bottom: 2rem; }
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
 
-    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-    .spec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; }
-    .spec-label { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
-    .spec-value { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
 
-    section { padding: 2rem 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 0.9rem; }
-    ul { padding-left: 1.25rem; color: var(--muted); }
-    li { margin-bottom: 0.55rem; }
-    li strong { color: var(--text); }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
 
-    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 0.75rem; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
-    th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); background: var(--bg); }
-    tr:last-child td { border-bottom: none; }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+    }
 
-    footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; color: var(--muted); }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #fed7aa;
+      border-radius: 6px;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    p {
+      color: #44403c;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      color: #44403c;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 1.25rem 0 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #f5f5f4;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .comparison-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .comparison-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .comparison-caption {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: #44403c;
+      border-top: 1px solid var(--border);
+    }
+
+    .comparison-caption strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <header>
-    <div class="nav-container">
-      <a href="../index.html" class="brand">Kacper Kowalski</a>
-      <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
-    </div>
-  </header>
+  <div class="container">
+    <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
 
-  <main>
-    <div class="tags">
-      <span class="tag">Autodesk Fusion</span>
-      <span class="tag">Static Stress FEA</span>
-      <span class="tag">Steel Connection</span>
-    </div>
-
-    <h1>Heavy Steel Clevis Connection Bracket (FEA)</h1>
-    <p class="lead">
-      3D solid modeling and multi-iteration static stress finite element analysis of a
-      300 mm &times; 300 mm structural steel clevis bracket under a 50 kN vertical bearing load,
-      optimizing geometry to reduce peak deflection and local stress concentrations.
-    </p>
-
-    <img src="../assets/clevis-fea.png" alt="Autodesk Fusion static stress FEA of heavy steel clevis bracket" class="hero-img" />
-
-    <div class="specs-grid">
-      <div class="spec-card">
-        <div class="spec-label">Base Footprint</div>
-        <div class="spec-value">300 mm &times; 300 mm</div>
+    <header>
+      <h1>Heavy Steel Clevis Connection Bracket</h1>
+      <p class="subtitle">
+        3D solid modeling and multi-iteration static stress finite element analysis (FEA) of a heavy steel clevis bracket under a &minus;50,000 N bearing load in Autodesk Fusion.
+      </p>
+      <div class="tags">
+        <span class="tag">Autodesk Fusion</span>
+        <span class="tag">Static Stress FEA</span>
+        <span class="tag">Structural Steel</span>
+        <span class="tag">Connection Design</span>
       </div>
-      <div class="spec-card">
-        <div class="spec-label">Applied Load</div>
-        <div class="spec-value">-50,000 N (Z-axis)</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-label">Deflection Reduction</div>
-        <div class="spec-value">1.25 mm &rarr; 0.688 mm (-45%)</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-label">Software</div>
-        <div class="spec-value">Autodesk Fusion</div>
-      </div>
-    </div>
+    </header>
 
     <section>
-      <h2>Model Setup &amp; Boundary Conditions</h2>
+      <h2>Project Overview</h2>
+      <p>
+        Designed and evaluated a bolted heavy steel clevis connection bracket subjected to a &minus;50,000 N downward bearing load across the twin pin lugs. Two geometric iterations were modeled and simulated in Autodesk Fusion to investigate how adding tapered gussets and root fillets alters both global bending stiffness and localized peak stress distribution.
+      </p>
       <ul>
-        <li><strong>Geometry:</strong> Modeled a heavy steel clevis connection bracket with a 300 mm &times; 300 mm baseplate and twin vertical clevis ears in Autodesk Fusion.</li>
-        <li><strong>Material:</strong> Assigned structural steel properties for linear-elastic static stress evaluation.</li>
-        <li><strong>Loading:</strong> Applied a <code>-50,000 N</code> vertical bearing load along the Z-axis at the pin interface.</li>
-        <li><strong>Constraints:</strong> Fixed the baseplate mounting interface to represent bolted/welded anchorage to a rigid support.</li>
+        <li><strong>Boundary Conditions:</strong> Fixed constraints applied at the baseplate bolt holes to represent rigid anchorage.</li>
+        <li><strong>Loading:</strong> &minus;50,000 N static bearing load applied across the clevis pin bores.</li>
+        <li><strong>Iteration 1 (Baseline):</strong> Twin cantilevered lugs welded directly to a flat baseplate with sharp 90&deg; root transitions.</li>
+        <li><strong>Iteration 2 (Stiffened):</strong> Added tapered side gussets and corner/root fillets to increase bending rigidity and smooth load transfer into the baseplate.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Design Iterations &amp; Results</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>Iteration 1 (Baseline)</th>
-            <th>Iteration 2 (Filleted &amp; Stiffened)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Geometry Changes</strong></td>
-            <td>Sharp 90&deg; internal transitions</td>
-            <td>Added corner &amp; gusset fillets</td>
-          </tr>
-          <tr>
-            <td><strong>Max Displacement</strong></td>
-            <td>1.25 mm</td>
-            <td>0.688 mm</td>
-          </tr>
-          <tr>
-            <td><strong>Peak von Mises Stress</strong></td>
-            <td>[Insert MPa]</td>
-            <td>[Insert MPa]</td>
-          </tr>
-          <tr>
-            <td><strong>Minimum Safety Factor</strong></td>
-            <td>[Insert SF]</td>
-            <td>[Insert SF]</td>
-          </tr>
-        </tbody>
-      </table>
+      <h2>Key Analysis Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (&minus;50,000 N Bearing Load)</th>
+              <th>Iteration 1 (Baseline)</th>
+              <th>Iteration 2 (Gussets &amp; Fillets)</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Max Total Displacement</strong></td>
+              <td>1.25 mm</td>
+              <td>0.688 mm</td>
+              <td><strong>&minus;45.0%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Peak von Mises Stress</strong></td>
+              <td>714.3 MPa</td>
+              <td>813.6 MPa</td>
+              <td>+13.9%</td>
+            </tr>
+            <tr>
+              <td><strong>Minimum Safety Factor</strong></td>
+              <td>0.29</td>
+              <td>0.254</td>
+              <td>&minus;12.4%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section>
-      <h2>Engineering Takeaways</h2>
-      <ul>
-        <li><strong>Stress Concentration Relief:</strong> Adding corner and gusset fillets eliminated sharp re-entrant corners at the ear-to-baseplate junction, smoothing the load path.</li>
-        <li><strong>Stiffness Gain:</strong> The geometric refinements cut maximum displacement by roughly 45% (from <code>1.25 mm</code> down to <code>0.688 mm</code>) under the same 50 kN load.</li>
-        <li><strong>Next Steps:</strong> Future checks would evaluate bolt-group prying action, weld throat sizing, and bearing/tear-out limit states per AISC 360.</li>
-      </ul>
-    </section>
-  </main>
+      <h2>Deflection Comparison</h2>
+      <p>
+        Adding tapered side gussets and root fillets increased global bending stiffness, reducing peak lug-tip deflection by 45%. The stiffer load path concentrated localized peak stress near the upper gusset termination and bolt constraints, identifying the next target for plate-thickness and bolt-pattern refinement.
+      </p>
 
-  <footer>
-    <div>&copy; 2026 Kacper Kowalski</div>
-    <a href="../index.html#projects" class="back-link">&larr; Back to All Projects</a>
-  </footer>
+      <div class="comparison-grid">
+        <div class="comparison-card">
+          <img src="../assets/clevis-disp-iter1.png" alt="Clevis Bracket Iteration 1 Max Displacement Plot" />
+          <div class="comparison-caption">
+            <strong>Iteration 1 &mdash; Baseline</strong>
+            Max Total Displacement: 1.25 mm
+          </div>
+        </div>
+        <div class="comparison-card">
+          <img src="../assets/clevis-disp-iter2.png" alt="Clevis Bracket Iteration 2 Max Displacement Plot" />
+          <div class="comparison-caption">
+            <strong>Iteration 2 &mdash; Gussets &amp; Fillets</strong>
+            Max Total Displacement: 0.688 mm (&minus;45.0%)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Kacper Kowalski</span>
+      <a href="../index.html">&larr; Return to Portfolio Home</a>
+    </footer>
+  </div>
 </body>
 </html>
