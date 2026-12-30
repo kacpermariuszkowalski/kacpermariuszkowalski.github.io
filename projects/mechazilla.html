@@ -1,36 +1,262 @@
-<table>
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>1.2DL + 1.6CATCH</th>
-            <th>1.2DL + 1.0CATCH + 1.0WIND</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Max Vertical Arm Tip Deflection (Y)</strong></td>
-            <td>&minus;1,510.5 mm (&minus;59.5 in)</td>
-            <td>&minus;1,386.6 mm (&minus;54.6 in)</td>
-          </tr>
-          <tr>
-            <td><strong>Max Tower Top Lateral Drift (X)</strong></td>
-            <td>1,141.6 mm (44.9 in)</td>
-            <td>1,860.1 mm (73.2 in)</td>
-          </tr>
-          <tr>
-            <td><strong>Peak Member Axial Force (Fx)</strong></td>
-            <td>11,620.8 kN</td>
-            <td>20,722.5 kN</td>
-          </tr>
-          <tr>
-            <td><strong>Max Base Vertical Reaction (Fy)</strong></td>
-            <td>11,509.1 kN (&minus;4,383.3 kN uplift)</td>
-            <td>20,831.1 kN (&minus;14,905.3 kN uplift)</td>
-          </tr>
-          <tr>
-            <td><strong>Max Base Overturning Moment (Mz)</strong></td>
-            <td>151.8 kN&middot;m</td>
-            <td>600.7 kN&middot;m</td>
-          </tr>
-        </tbody>
-      </table>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launch Tower &amp; Chopstick Catch Arms | Kacper Kowalski</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #c2410c;
+      --accent-soft: #fff7ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.15s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #fed7aa;
+      border-radius: 6px;
+    }
+
+section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    p {
+      color: #44403c;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      color: #44403c;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 1.25rem 0 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #f5f5f4;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
+
+    <header>
+      <h1>Launch Tower &amp; Chopstick Catch Arms</h1>
+      <p class="subtitle">
+        3D structural stick-model and multi-load-case LRFD analysis of SpaceX&rsquo;s 146-meter Mechazilla launch tower and 36-meter cantilevered chopstick catch arms in STAAD.Pro.
+      </p>
+      <div class="tags">
+        <span class="tag">STAAD.Pro</span>
+        <span class="tag">AISC Steel</span>
+        <span class="tag">Truss Analysis</span>
+        <span class="tag">LRFD</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Project Overview</h2>
+      <p>
+        Built a full-scale 3D structural frame and truss model of the 146 m launch tower (7.5 m bay spacing) and twin 36 m chopstick catch arms to evaluate global drift, cantilevered arm deflection, member axial demands, and foundation overturning under extreme booster-catch and lateral wind loading.
+      </p>
+      <ul>
+        <li><strong>Sections &amp; Releases:</strong> Assigned AISC V16.0 steel sections (<code>W14X311</code>, <code>W14X132</code>, and <code>HSS12X12X.500</code>) with <code>MEMBER TRUSS</code> specifications for diagonal bracing.</li>
+        <li><strong>Primary Loads:</strong> Self-weight Dead Load (DL), downward booster Catch Load (&minus;1,000 kN), and lateral Wind Load (15 kN/m).</li>
+        <li><strong>LRFD Combinations:</strong> Evaluated governing gravity/impact (<code>1.2DL + 1.6CATCH</code>) and combined lateral/impact (<code>1.2DL + 1.0CATCH + 1.0WIND</code>) load cases.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Key Analysis Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>1.2DL + 1.6CATCH</th>
+              <th>1.2DL + 1.0CATCH + 1.0WIND</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Max Vertical Arm Tip Deflection (Y)</strong></td>
+              <td>&minus;1,510.5 mm (&minus;59.5 in)</td>
+              <td>&minus;1,386.6 mm (&minus;54.6 in)</td>
+            </tr>
+            <tr>
+              <td><strong>Max Tower Top Lateral Drift (X)</strong></td>
+              <td>1,141.6 mm (44.9 in)</td>
+              <td>1,860.1 mm (73.2 in)</td>
+            </tr>
+            <tr>
+              <td><strong>Peak Member Axial Force (Fx)</strong></td>
+              <td>11,620.8 kN</td>
+              <td>20,722.5 kN</td>
+            </tr>
+            <tr>
+              <td><strong>Max Base Vertical Reaction (Fy)</strong></td>
+              <td>11,509.1 kN (&minus;4,383.3 kN uplift)</td>
+              <td>20,831.1 kN (&minus;14,905.3 kN uplift)</td>
+            </tr>
+            <tr>
+              <td><strong>Max Base Overturning Moment (Mz)</strong></td>
+              <td>151.8 kN&middot;m</td>
+              <td>600.7 kN&middot;m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Structural Takeaways</h2>
+      <p>
+        Comparing the two LRFD combinations highlights a clear shift in governing demand: <code>1.2DL + 1.6CATCH</code> controls vertical deflection at the cantilevered chopstick arm tips (&minus;1,510.5 mm), whereas introducing lateral wind in <code>1.2DL + 1.0CATCH + 1.0WIND</code> drives global tower drift (1,860.1 mm), peak column axial compression (20,722.5 kN), base uplift (&minus;14,905.3 kN), and foundation overturning moment (600.7 kN&middot;m).
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Kacper Kowalski</span>
+      <a href="../index.html">&larr; Return to Portfolio Home</a>
+    </footer>
+  </div>
+</body>
+</html>
