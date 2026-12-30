@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launch Tower &amp; Catch Arms Analysis | Kacper Kowalski</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #c2410c;
+      --accent-dark: #9a3412;
+      --border: #e7e5e4;
+      --tag-bg: #fff7ed;
+      --tag-text: #9a3412;
+      --mono: "JetBrains Mono", monospace;
+      --sans: "Plus Jakarta Sans", sans-serif;
+      --heading: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; }
+    h1, h2, h3, .brand { font-family: var(--heading); }
+
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .back-link { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .tag { font-family: var(--mono); font-size: 0.78rem; background: var(--tag-bg); color: var(--tag-text); padding: 0.25rem 0.6rem; border-radius: 4px; }
+
+    h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 720px; margin-bottom: 2rem; }
+
+    .hero-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #e7e5e4; display: block; margin-bottom: 2rem; }
+
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+    .spec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; }
+    .spec-label { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .spec-value { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+
+    section { padding: 2rem 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 0.9rem; }
+    ul { padding-left: 1.25rem; color: var(--muted); }
+    li { margin-bottom: 0.55rem; }
+    li strong { color: var(--text); }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 0.75rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+    tr:last-child td { border-bottom: none; }
+
+    footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">Kacper Kowalski</a>
+      <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="tags">
+      <span class="tag">STAAD.Pro</span>
+      <span class="tag">AISC Steel</span>
+      <span class="tag">Truss</span>
+    </div>
+
+    <h1>Launch Tower &amp; Chopstick Catch Arms Analysis</h1>
+    <p class="lead">
+      3D structural stick-model analysis of a 146 m launch tower and 36 m cantilevered catch arms
+      in STAAD.Pro, evaluating nodal displacements, base reactions, and governing member forces
+      under combined gravity, booster-catch, and lateral wind loads.
+    </p>
+
+    <img src="../assets/mechazilla-model.png" alt="STAAD.Pro 3D model of 146 m launch tower and catch arms" class="hero-img" />
+
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="spec-label">Tower Height</div>
+        <div class="spec-value">146 m (7.5 m bays)</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Catch Arm Span</div>
+        <div class="spec-value">36 m (Twin Cantilever)</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">AISC V16.0 Sections</div>
+        <div class="spec-value">W14X311, W14X132, HSS12X12X.500</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Design Method</div>
+        <div class="spec-value">LRFD Load Combinations</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Model Setup &amp; Structural System</h2>
+      <ul>
+        <li><strong>Primary Framing:</strong> Modeled a 146 m vertical space-frame tower using 7.5 m vertical bay spacing and fixed base supports to resist overturning moments.</li>
+        <li><strong>Member Assignments:</strong> Assigned AISC V16.0 wide-flange sections (<code>W14X311</code>, <code>W14X132</code>) for main structural elements and hollow structural sections (<code>HSS12X12X.500</code>) for bracing and arm members.</li>
+        <li><strong>Bracing Behavior:</strong> Applied <code>MEMBER TRUSS</code> specifications to diagonal bracing members so they carry purely axial tension and compression without bending.</li>
+        <li><strong>Catch Arms:</strong> Modeled twin 36 m cantilevered chopstick arms projecting from the tower to capture eccentric vertical load transfer into the tower columns.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Applied Loads &amp; Load Combinations</h2>
+      <ul>
+        <li><strong>Dead Load (DL):</strong> Self-weight of all steel members applied vertically in the -Y direction.</li>
+        <li><strong>Catch Load (CATCH):</strong> <code>-1000 kN</code> vertical point load applied to the catch arms to represent booster-catch loading.</li>
+        <li><strong>Lateral Wind Load (WIND):</strong> <code>15 kN/m</code> distributed lateral load applied across the tower height.</li>
+        <li><strong>LRFD Combo 1:</strong> <code>1.2DL + 1.6CATCH</code> (gravity and impact-governed case).</li>
+        <li><strong>LRFD Combo 2:</strong> <code>1.2DL + 1.0CATCH + 1.0WIND</code> (combined catch and lateral sway case).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Key Analysis Results</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>1.2DL + 1.6CATCH</th>
+            <th>1.2DL + 1.0CATCH + 1.0WIND</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Max Vertical Displacement (Arm Tip)</strong></td>
+            <td>[Insert mm]</td>
+            <td>[Insert mm]</td>
+          </tr>
+          <tr>
+            <td><strong>Max Lateral Drift (Tower Top)</strong></td>
+            <td>[Insert mm]</td>
+            <td>[Insert mm]</td>
+          </tr>
+          <tr>
+            <td><strong>Peak Column Axial Force</strong></td>
+            <td>[Insert kN]</td>
+            <td>[Insert kN]</td>
+          </tr>
+          <tr>
+            <td><strong>Max Base Reaction / Moment</strong></td>
+            <td>[Insert kN / kN&middot;m]</td>
+            <td>[Insert kN / kN&middot;m]</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Engineering Takeaways</h2>
+      <ul>
+        <li><strong>Eccentric Load Path:</strong> The 36 m catch arm overhang introduces significant overturning moment into the tower columns, making column compression and tension uplift critical at the base.</li>
+        <li><strong>Lateral Stiffness:</strong> Diagonal truss bracing effectively controls lateral drift under the <code>15 kN/m</code> wind load while keeping bracing members purely axial.</li>
+        <li><strong>Next Steps:</strong> Future refinement would include dynamic amplification factors for booster impact, second-order P-Delta effects, and local connection checks at the carriage-to-tower interface.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Kacper Kowalski</div>
+    <a href="../index.html#projects" class="back-link">&larr; Back to All Projects</a>
+  </footer>
+</body>
+</html>
