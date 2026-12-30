@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EWB Cornell Outhouse CAD Design | Kacper Kowalski</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #c2410c;
+      --accent-dark: #9a3412;
+      --border: #e7e5e4;
+      --tag-bg: #fff7ed;
+      --tag-text: #9a3412;
+      --mono: "JetBrains Mono", monospace;
+      --sans: "Plus Jakarta Sans", sans-serif;
+      --heading: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; }
+    h1, h2, h3, .brand { font-family: var(--heading); }
+
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .back-link { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .tag { font-family: var(--mono); font-size: 0.78rem; background: var(--tag-bg); color: var(--tag-text); padding: 0.25rem 0.6rem; border-radius: 4px; }
+
+    h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 720px; margin-bottom: 2rem; }
+
+    .hero-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #e7e5e4; display: block; margin-bottom: 2rem; }
+
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+    .spec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; }
+    .spec-label { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .spec-value { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+
+    section { padding: 2rem 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 0.9rem; }
+    ul { padding-left: 1.25rem; color: var(--muted); }
+    li { margin-bottom: 0.55rem; }
+    li strong { color: var(--text); }
+
+    footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">Kacper Kowalski</a>
+      <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="tags">
+      <span class="tag">Autodesk AutoCAD</span>
+      <span class="tag">Engineers Without Borders</span>
+      <span class="tag">Sanitation Project</span>
+    </div>
+
+    <h1>EWB Cornell Outhouse CAD Design</h1>
+    <p class="lead">
+      Orthographic 2D CAD drawings for a community masonry sanitation outhouse developed with
+      Engineers Without Borders at Cornell University for Barrio San Cristobal, Bolivia.
+    </p>
+
+    <img src="../assets/ewb-outhouse.png" alt="AutoCAD orthographic views of EWB Cornell sanitation outhouse" class="hero-img" />
+
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="spec-label">Organization</div>
+        <div class="spec-value">EWB Cornell</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Community Partner</div>
+        <div class="spec-value">Barrio San Cristobal, Bolivia</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Structure Dimensions</div>
+        <div class="spec-value">1.20 m &times; 2.70 m masonry walls</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Software</div>
+        <div class="spec-value">Autodesk AutoCAD</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Design Scope &amp; CAD Deliverables</h2>
+      <ul>
+        <li><strong>Orthographic Sheet:</strong> Drafted front, rear, side, and plan views in AutoCAD detailing masonry wall layout, doorway clearances, and roof slope geometry.</li>
+        <li><strong>Key Dimensions:</strong> Specified <code>1.20 m</code> exterior bay width, <code>0.12 m</code> masonry wall thickness, <code>2.16 m</code> doorway opening, and <code>2.70 m</code> main wall height with a <code>0.54 m</code> upper clerestory/ventilation zone.</li>
+        <li><strong>Roof Framing:</strong> Detailed a sloped shed-roof framing system over the masonry enclosure for positive rainwater runoff and natural ventilation.</li>
+        <li><strong>Fixture Layout:</strong> Coordinated interior stall clearances (<code>0.96 m</code> interior width) along with exterior sink placement in the plan view.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Constructability &amp; Field Impact</h2>
+      <ul>
+        <li><strong>Local Materials:</strong> Designed around standard locally sourced brick masonry and simple timber roof framing to keep construction straightforward for local builders.</li>
+        <li><strong>Built in the Field:</strong> Contributed to a real-world sanitation infrastructure effort that moved from CAD drawings into physical construction in Barrio San Cristobal.</li>
+        <!-- Optional: Upload a photo of the built outhouse to assets/ewb-built.jpg and uncomment below:
+        <img src="../assets/ewb-built.jpg" alt="Completed sanitation outhouse in Barrio San Cristobal, Bolivia" class="hero-img" style="margin-top: 1.25rem;" />
+        -->
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Kacper Kowalski</div>
+    <a href="../index.html#projects" class="back-link">&larr; Back to All Projects</a>
+  </footer>
+</body>
+</html>
