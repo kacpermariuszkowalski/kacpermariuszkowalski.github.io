@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Launch Tower &amp; Chopstick Catch Arms | Kacper Kowalski</title>
+  <title>Launch Tower &amp; Mechanical Arms Analysis | Kacper Kowalski</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -95,7 +95,7 @@
       border-radius: 6px;
     }
 
-section {
+    section {
       margin-bottom: 2.75rem;
     }
 
@@ -180,9 +180,9 @@ section {
     <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
 
     <header>
-      <h1>Launch Tower &amp; Chopstick Catch Arms</h1>
+      <h1>Launch Tower &amp; Mechanical Arms Analysis</h1>
       <p class="subtitle">
-        3D structural stick-model and multi-load-case LRFD analysis of SpaceX&rsquo;s 146-meter Mechazilla launch tower and 36-meter cantilevered chopstick catch arms in STAAD.Pro.
+        3D structural stick-model and multi-load-case LRFD analysis of a 146-meter launch tower and 36-meter cantilevered mechanical arms&mdash;inspired by SpaceX&rsquo;s Mechazilla launch tower&mdash;in STAAD.Pro.
       </p>
       <div class="tags">
         <span class="tag">STAAD.Pro</span>
@@ -195,7 +195,7 @@ section {
     <section>
       <h2>Project Overview</h2>
       <p>
-        Built a full-scale 3D structural frame and truss model of the 146 m launch tower (7.5 m bay spacing) and twin 36 m chopstick catch arms to evaluate global drift, cantilevered arm deflection, member axial demands, and foundation overturning under extreme booster-catch and lateral wind loading.
+        Modeled a full-scale 3D structural frame and truss representation of a 146 m launch tower (7.5 m bay spacing) and twin 36 m cantilevered mechanical arms, heavily inspired by SpaceX&rsquo;s Mechazilla launch tower concept. The analytical model was developed in STAAD.Pro to evaluate global drift, cantilevered arm deflection, member axial demands, and foundation overturning under extreme booster-catch and lateral wind loading.
       </p>
       <ul>
         <li><strong>Sections &amp; Releases:</strong> Assigned AISC V16.0 steel sections (<code>W14X311</code>, <code>W14X132</code>, and <code>HSS12X12X.500</code>) with <code>MEMBER TRUSS</code> specifications for diagonal bracing.</li>
@@ -249,7 +249,7 @@ section {
     <section>
       <h2>Structural Takeaways</h2>
       <p>
-        Comparing the two LRFD combinations highlights a clear shift in governing demand: <code>1.2DL + 1.6CATCH</code> controls vertical deflection at the cantilevered chopstick arm tips (&minus;1,510.5 mm), whereas introducing lateral wind in <code>1.2DL + 1.0CATCH + 1.0WIND</code> drives global tower drift (1,860.1 mm), peak column axial compression (20,722.5 kN), base uplift (&minus;14,905.3 kN), and foundation overturning moment (600.7 kN&middot;m).
+        Comparing the two LRFD combinations highlights a clear shift in governing demand: <code>1.2DL + 1.6CATCH</code> controls vertical deflection at the cantilevered mechanical arm tips (&minus;1,510.5 mm), whereas introducing lateral wind in <code>1.2DL + 1.0CATCH + 1.0WIND</code> drives global tower drift (1,860.1 mm), peak column axial compression (20,722.5 kN), base uplift (&minus;14,905.3 kN), and foundation overturning moment (600.7 kN&middot;m).
       </p>
     </section>
 
