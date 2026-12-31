@@ -95,7 +95,7 @@
       border-radius: 6px;
     }
 
-    section {
+section {
       margin-bottom: 2.75rem;
     }
 
@@ -121,9 +121,10 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
       margin: 1.5rem 0 2.5rem;
+      align-items: stretch;
     }
 
     .gallery-card {
@@ -131,11 +132,15 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .gallery-card img {
       width: 100%;
-      height: auto;
+      height: 340px;
+      object-fit: contain;
+      background-color: #f5f5f4;
       display: block;
     }
 
@@ -144,6 +149,7 @@
       font-size: 0.9rem;
       color: #44403c;
       border-top: 1px solid var(--border);
+      flex-grow: 1;
     }
 
     .gallery-caption strong {
@@ -177,22 +183,26 @@
       .gallery-grid {
         grid-template-columns: 1fr;
       }
+
+      .gallery-card img {
+        height: auto;
+      }
     }
   </style>
 </head>
 
-  <body>
+<body>
   <div class="container">
     <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
 
     <header>
       <h1>EWB Cornell Outhouse CAD Design</h1>
       <p class="subtitle">
-        Preliminary AutoCAD drafting and iterative design development for a community sanitation outhouse in Barrio San Cristobal, Bolivia, incorporating academic advisor feedback ahead of final refinement.
+        Preliminary AutoCAD drafting and iterative design development for a community sanitation outhouse in Barrio San Cristobal, Bolivia, completed with Cornell&rsquo;s EWB International Subteam and refined with academic advisor feedback.
       </p>
       <div class="tags">
         <span class="tag">AutoCAD</span>
-        <span class="tag">Engineers Without Borders</span>
+        <span class="tag">EWB International Subteam</span>
         <span class="tag">Sanitation Project</span>
         <span class="tag">Iterative Drafting</span>
       </div>
@@ -201,7 +211,7 @@
     <section>
       <h2>Project Overview</h2>
       <p>
-        As part of the Engineers Without Borders (EWB) international subteam at Cornell University, I was tasked with drafting a preliminary outhouse design in AutoCAD for the community of Barrio San Cristobal, Bolivia. The goal of this phase was to establish a practical, buildable baseline drawing set that could be reviewed, critiqued, and iterated upon before moving into final construction documentation.
+        As part of the Engineers Without Borders (EWB) International Subteam at Cornell University, I was tasked with drafting a preliminary outhouse design in AutoCAD for the community of Barrio San Cristobal, Bolivia. The goal of this phase was to establish a practical, buildable baseline drawing set that could be reviewed, critiqued, and iterated upon before moving into final construction documentation.
       </p>
       <p>
         Throughout the drafting process, I incorporated technical feedback from academic advisors to address structural layout, interior clearances, ventilation, and local material constraints. These revisions brought the concept into a cohesive pre-final draft that was subsequently refined for a final time by the project team prior to field implementation.
@@ -240,3 +250,4 @@
   </div>
 </body>
 </html>
+
